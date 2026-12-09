@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.probe.t113e'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.probe.t113e'
+        minSdk 21
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+    flavorDimensions 'entry'
+    productFlavors {
+        launcher   { dimension 'entry'; applicationIdSuffix '.launcher';   resValue 'string', 'app_name', 'T113E探针' }
+        nolauncher { dimension 'entry'; applicationIdSuffix '.nolauncher'; resValue 'string', 'app_name', 'T113E探针无图标' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

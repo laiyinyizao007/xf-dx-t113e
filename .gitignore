@@ -1,0 +1,11 @@
+# 二进制与设备转储不入库
+apks/*
+!apks/.gitkeep
+tools/*
+!tools/.gitkeep
+dumps/*
+!dumps/.gitkeep
+*.img
+*.bin
+*.zip
+.env

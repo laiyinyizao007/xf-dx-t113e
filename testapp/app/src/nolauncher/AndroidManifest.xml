@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 对照包：无 LAUNCHER 入口，仅可通过 adb/跳转显式启动 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

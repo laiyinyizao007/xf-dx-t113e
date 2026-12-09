@@ -1,0 +1,25 @@
+name: build-probe
+on:
+  workflow_dispatch:
+  push:
+    paths: ['testapp/**', '.github/workflows/build-probe.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Build debug APKs
+        working-directory: testapp
+        run: gradle --no-daemon assembleLauncherDebug assembleNolauncherDebug
+      - name: Collect
+        run: |
+          mkdir out
+          cp testapp/app/build/outputs/apk/launcher/debug/*.apk out/t113e-probe-launcher.apk
+          cp testapp/app/build/outputs/apk/nolauncher/debug/*.apk out/t113e-probe-nolauncher.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: t113e-probe, path: out/*.apk }
